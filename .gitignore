@@ -1,0 +1,5 @@
+node_modules/
+dist/
+branch-report.json
+repo.git/
+*.tgz

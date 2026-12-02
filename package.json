@@ -1,0 +1,49 @@
+{
+  "name": "gitbatch",
+  "version": "1.0.0",
+  "description": "Concurrent branch batch-processing pipeline and CLI for bare Git repositories",
+  "main": "./dist/mod.js",
+  "types": "./dist/mod.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/mod.d.ts",
+      "import": "./dist/mod.js"
+    }
+  },
+  "bin": {
+    "gitbatch": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "test": "node --test tests/*.test.ts",
+    "dev": "node --watch src/cli.ts",
+    "start": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "git",
+    "batch",
+    "branches",
+    "cli",
+    "devops",
+    "automation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "p-limit": "^7.3.3"
+  }
+}
